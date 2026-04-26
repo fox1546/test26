@@ -1,4 +1,4 @@
-﻿﻿// mfc_demo.cpp : 定义应用程序的入口点。
+﻿// mfc_demo.cpp : 定义应用程序的入口点。
 //
 
 #include "framework.h"
@@ -160,16 +160,16 @@ void KeyCodeToWChar(int vkCode, WCHAR* buf, int bufSize)
     switch (vkCode)
     {
     case VK_LEFT:
-        wcscpy_s(buf, bufSize, L"←");
+        wcscpy_s(buf, bufSize, L"Left");
         return;
     case VK_RIGHT:
-        wcscpy_s(buf, bufSize, L"→");
+        wcscpy_s(buf, bufSize, L"Right");
         return;
     case VK_UP:
-        wcscpy_s(buf, bufSize, L"↑");
+        wcscpy_s(buf, bufSize, L"Up");
         return;
     case VK_DOWN:
-        wcscpy_s(buf, bufSize, L"↓");
+        wcscpy_s(buf, bufSize, L"Down");
         return;
     case VK_NUMPAD0:
         wcscpy_s(buf, bufSize, L"Num0");
@@ -202,7 +202,7 @@ void KeyCodeToWChar(int vkCode, WCHAR* buf, int bufSize)
         wcscpy_s(buf, bufSize, L"Num9");
         return;
     case VK_SPACE:
-        wcscpy_s(buf, bufSize, L"空格");
+        wcscpy_s(buf, bufSize, L"Space");
         return;
     case VK_CONTROL:
         wcscpy_s(buf, bufSize, L"Ctrl");
@@ -653,15 +653,15 @@ void EndGame(HWND hWnd, bool p1Won)
 
     if (g_gameMode == MODE_VERSUS) {
         if (p1Won) {
-            MessageBox(hWnd, L"玩家1获胜！", L"游戏结束", MB_OK | MB_ICONINFORMATION);
+            MessageBox(hWnd, L"Player 1 Wins!", L"Game Over", MB_OK | MB_ICONINFORMATION);
         } else {
-            MessageBox(hWnd, L"玩家2获胜！", L"游戏结束", MB_OK | MB_ICONINFORMATION);
+            MessageBox(hWnd, L"Player 2 Wins!", L"Game Over", MB_OK | MB_ICONINFORMATION);
         }
     } else {
         if (p1Won) {
-            MessageBox(hWnd, L"恭喜你赢了！", L"游戏结束", MB_OK | MB_ICONINFORMATION);
+            MessageBox(hWnd, L"You Win!", L"Game Over", MB_OK | MB_ICONINFORMATION);
         } else {
-            MessageBox(hWnd, L"你输了，再接再厉！", L"游戏结束", MB_OK | MB_ICONINFORMATION);
+            MessageBox(hWnd, L"You Lose! Try Again!", L"Game Over", MB_OK | MB_ICONINFORMATION);
         }
     }
 }
@@ -785,9 +785,9 @@ void DrawGameUI(HDC hdc)
     SetTextColor(hdc, RGB(255, 255, 255));
     WCHAR playerText[50];
     if (g_gameMode == MODE_VERSUS) {
-        swprintf_s(playerText, L"玩家1: %d/100", g_player.health);
+        swprintf_s(playerText, L"P1: %d/100", g_player.health);
     } else {
-        swprintf_s(playerText, L"玩家: %d/100", g_player.health);
+        swprintf_s(playerText, L"Player: %d/100", g_player.health);
     }
     TextOut(hdc, barX + 5, barY + 3, playerText, (int)wcslen(playerText));
 
@@ -804,9 +804,9 @@ void DrawGameUI(HDC hdc)
 
     WCHAR enemyText[50];
     if (g_gameMode == MODE_VERSUS) {
-        swprintf_s(enemyText, L"玩家2: %d/100", g_enemy.health);
+        swprintf_s(enemyText, L"P2: %d/100", g_enemy.health);
     } else {
-        swprintf_s(enemyText, L"敌人: %d/100", g_enemy.health);
+        swprintf_s(enemyText, L"Enemy: %d/100", g_enemy.health);
     }
     TextOut(hdc, barX + 5, barY + 3, enemyText, (int)wcslen(enemyText));
 
@@ -817,10 +817,10 @@ void DrawGameUI(HDC hdc)
 
     SetTextColor(hdc, RGB(100, 100, 100));
     if (g_gameMode == MODE_VERSUS) {
-        WCHAR hintText[] = L"双人模式: P1(WASD/JK) vs P2(方向键/小键盘12)";
+        WCHAR hintText[] = L"Versus Mode: P1(WASD/JK) vs P2(Arrows/Num12)";
         TextOut(hdc, g_windowWidth / 2 - 180, g_windowHeight - 40, hintText, (int)wcslen(hintText));
     } else {
-        WCHAR hintText[] = L"WASD: 移动/跳跃 | J: 拳 | K: 脚";
+        WCHAR hintText[] = L"WASD: Move/Jump | J: Punch | K: Kick";
         TextOut(hdc, g_windowWidth / 2 - 150, g_windowHeight - 40, hintText, (int)wcslen(hintText));
     }
 }
@@ -913,15 +913,15 @@ LRESULT CALLBACK WndProc(HWND hWnd, UINT message, WPARAM wParam, LPARAM lParam)
                 SetBkMode(hdc, TRANSPARENT);
                 SetTextColor(hdc, RGB(80, 80, 80));
 
-                WCHAR title[] = L"火柴人大乱斗";
-                WCHAR hint[] = L"点击菜单 [游戏] -> [开始] 开始游戏";
+                WCHAR title[] = L"Stickman Fighter";
+                WCHAR hint[] = L"Click [Game] -> [Start] to begin";
                 WCHAR modeText[100];
                 if (g_gameMode == MODE_VERSUS) {
-                    swprintf_s(modeText, L"当前模式: 双人对战");
+                    swprintf_s(modeText, L"Current Mode: Versus");
                 } else {
-                    swprintf_s(modeText, L"当前模式: 单人模式");
+                    swprintf_s(modeText, L"Current Mode: Single Player");
                 }
-                WCHAR controls[] = L"P1: WASD移动 | J拳 | K脚 | P2: 方向键移动 | 小键盘1拳 | 小键盘2脚";
+                WCHAR controls[] = L"P1: WASD | J=Punch K=Kick | P2: Arrows | Num1=Punch Num2=Kick";
 
                 int centerX = g_windowWidth / 2;
                 int centerY = g_windowHeight / 2;
@@ -1019,18 +1019,6 @@ INT_PTR CALLBACK SettingsDlgProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM 
 
         return (INT_PTR)TRUE;
 
-    case WM_SETFOCUS:
-        if (g_isWaitingForKey) {
-            SetFocus(GetDlgItem(hDlg, g_settingControlId));
-        }
-        return (INT_PTR)TRUE;
-
-    case WM_ACTIVATE:
-        if (LOWORD(wParam) == WA_INACTIVE && g_isWaitingForKey) {
-            return (INT_PTR)TRUE;
-        }
-        break;
-
     case WM_COMMAND:
         {
             int cmd = LOWORD(wParam);
@@ -1039,7 +1027,7 @@ INT_PTR CALLBACK SettingsDlgProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM 
             if (notify == EN_SETFOCUS) {
                 g_settingControlId = cmd;
                 g_isWaitingForKey = true;
-                SetDlgItemText(hDlg, cmd, L"请按新键...");
+                SetDlgItemText(hDlg, cmd, L"Press key...");
                 return (INT_PTR)TRUE;
             }
 
@@ -1108,88 +1096,6 @@ INT_PTR CALLBACK SettingsDlgProc(HWND hDlg, UINT message, WPARAM wParam, LPARAM 
     }
     return (INT_PTR)FALSE;
 }
-
-// 全局按键捕获 - 用于设置对话框
-LRESULT CALLBACK KeyboardHookProc(int nCode, WPARAM wParam, LPARAM lParam)
-{
-    if (nCode >= 0 && g_isWaitingForKey && g_hSettingsDlg) {
-        KBDLLHOOKSTRUCT* pKeyboard = (KBDLLHOOKSTRUCT*)lParam;
-
-        if (wParam == WM_KEYDOWN || wParam == WM_SYSKEYDOWN) {
-            int vkCode = (int)pKeyboard->vkCode;
-
-            if (vkCode == VK_ESCAPE || vkCode == VK_TAB || vkCode == VK_RETURN) {
-                if (g_settingControlId > 0) {
-                    int* pKey = nullptr;
-                    KeyConfig* pConfig = nullptr;
-
-                    switch (g_settingControlId) {
-                    case IDC_EDIT_P1_UP: pKey = &g_tempP1Keys.up; pConfig = &g_tempP1Keys; break;
-                    case IDC_EDIT_P1_DOWN: pKey = &g_tempP1Keys.down; pConfig = &g_tempP1Keys; break;
-                    case IDC_EDIT_P1_LEFT: pKey = &g_tempP1Keys.left; pConfig = &g_tempP1Keys; break;
-                    case IDC_EDIT_P1_RIGHT: pKey = &g_tempP1Keys.right; pConfig = &g_tempP1Keys; break;
-                    case IDC_EDIT_P1_PUNCH: pKey = &g_tempP1Keys.punch; pConfig = &g_tempP1Keys; break;
-                    case IDC_EDIT_P1_KICK: pKey = &g_tempP1Keys.kick; pConfig = &g_tempP1Keys; break;
-                    case IDC_EDIT_P2_UP: pKey = &g_tempP2Keys.up; pConfig = &g_tempP2Keys; break;
-                    case IDC_EDIT_P2_DOWN: pKey = &g_tempP2Keys.down; pConfig = &g_tempP2Keys; break;
-                    case IDC_EDIT_P2_LEFT: pKey = &g_tempP2Keys.left; pConfig = &g_tempP2Keys; break;
-                    case IDC_EDIT_P2_RIGHT: pKey = &g_tempP2Keys.right; pConfig = &g_tempP2Keys; break;
-                    case IDC_EDIT_P2_PUNCH: pKey = &g_tempP2Keys.punch; pConfig = &g_tempP2Keys; break;
-                    case IDC_EDIT_P2_KICK: pKey = &g_tempP2Keys.kick; pConfig = &g_tempP2Keys; break;
-                    }
-
-                    if (pKey) {
-                        UpdateKeyEdit(g_hSettingsDlg, g_settingControlId, *pKey);
-                    }
-                }
-                g_isWaitingForKey = false;
-                return 1;
-            }
-
-            if (vkCode >= VK_LBUTTON && vkCode <= VK_RBUTTON) {
-                return CallNextHookEx(nullptr, nCode, wParam, lParam);
-            }
-
-            int* pKey = nullptr;
-            KeyConfig* pConfig = nullptr;
-
-            switch (g_settingControlId) {
-            case IDC_EDIT_P1_UP: pKey = &g_tempP1Keys.up; pConfig = &g_tempP1Keys; break;
-            case IDC_EDIT_P1_DOWN: pKey = &g_tempP1Keys.down; pConfig = &g_tempP1Keys; break;
-            case IDC_EDIT_P1_LEFT: pKey = &g_tempP1Keys.left; pConfig = &g_tempP1Keys; break;
-            case IDC_EDIT_P1_RIGHT: pKey = &g_tempP1Keys.right; pConfig = &g_tempP1Keys; break;
-            case IDC_EDIT_P1_PUNCH: pKey = &g_tempP1Keys.punch; pConfig = &g_tempP1Keys; break;
-            case IDC_EDIT_P1_KICK: pKey = &g_tempP1Keys.kick; pConfig = &g_tempP1Keys; break;
-            case IDC_EDIT_P2_UP: pKey = &g_tempP2Keys.up; pConfig = &g_tempP2Keys; break;
-            case IDC_EDIT_P2_DOWN: pKey = &g_tempP2Keys.down; pConfig = &g_tempP2Keys; break;
-            case IDC_EDIT_P2_LEFT: pKey = &g_tempP2Keys.left; pConfig = &g_tempP2Keys; break;
-            case IDC_EDIT_P2_RIGHT: pKey = &g_tempP2Keys.right; pConfig = &g_tempP2Keys; break;
-            case IDC_EDIT_P2_PUNCH: pKey = &g_tempP2Keys.punch; pConfig = &g_tempP2Keys; break;
-            case IDC_EDIT_P2_KICK: pKey = &g_tempP2Keys.kick; pConfig = &g_tempP2Keys; break;
-            }
-
-            if (pKey) {
-                if (IsKeyAlreadyAssigned(vkCode, pConfig)) {
-                    MessageBox(g_hSettingsDlg, L"该按键已被占用，请选择其他按键！", L"错误", MB_OK | MB_ICONWARNING);
-                    UpdateKeyEdit(g_hSettingsDlg, g_settingControlId, *pKey);
-                    g_isWaitingForKey = false;
-                    return 1;
-                }
-
-                *pKey = vkCode;
-                UpdateKeyEdit(g_hSettingsDlg, g_settingControlId, vkCode);
-                g_isWaitingForKey = false;
-            }
-
-            return 1;
-        }
-    }
-
-    return CallNextHookEx(nullptr, nCode, wParam, lParam);
-}
-
-// 注意：为了简化，实际项目中可能需要设置键盘钩子来捕获按键
-// 这里使用简单的方式，在对话框的消息循环中处理
 
 // "关于"框的消息处理程序。
 INT_PTR CALLBACK About(HWND hDlg, UINT message, WPARAM wParam, LPARAM lParam)
